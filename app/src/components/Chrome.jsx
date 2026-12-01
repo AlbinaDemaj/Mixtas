@@ -7,6 +7,7 @@ import { GiftArt, Price } from "./Shop";
 import { useStore, useToast } from "../store/store";
 import { FREE_SHIPPING_OVER, store as shop, types } from "../data/catalog";
 import { money, stockKey, validators } from "../lib/utils";
+import BrandMark from "./BrandMark";
 
 const nav = [
   { to: "/shop?cat=women", label: "Women" },
@@ -18,8 +19,9 @@ const nav = [
 
 export function Logo({ light }) {
   return (
-    <Link to="/" aria-label="Mixtas — home" className={`font-display text-2xl font-extrabold tracking-tight ${light ? "text-paper" : "text-ink"}`}>
-      MIXTAS<span className="text-sun">.</span>
+    <Link to="/" aria-label="Mixtas — home" className={`flex items-center gap-2.5 font-display text-2xl font-extrabold tracking-tight ${light ? "text-paper" : "text-ink"}`}>
+      <BrandMark light={light} className="h-8 w-8" />
+      <span>MIXTAS<span className="text-sun">.</span></span>
     </Link>
   );
 }
